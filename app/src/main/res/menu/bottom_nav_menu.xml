@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_accueil"
+        android:icon="@drawable/ic_home"
+        android:title="Accueil"/>
+
+    <item
+        android:id="@+id/nav_clients"
+        android:icon="@drawable/ic_client"
+        android:title="Clients"/>
+    <item
+        android:id="@+id/nav_dettes"
+        android:icon="@drawable/ic_dette"
+        android:title="Dettes"/>
+
+
+
+    <item
+        android:id="@+id/nav_historique"
+        android:icon="@drawable/ic_history"
+        android:title="Historique"/>
+
+
+</menu>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Image de fond -->
+    <item
+        android:drawable="@drawable/bg_login" />
+
+    <!-- Filtre sombre pour lisibilité -->
+    <item>
+        <shape>
+            <solid android:color="#66000000"/>
+        </shape>
+    </item>
+
+</layer-list>

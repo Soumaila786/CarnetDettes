@@ -1,0 +1,30 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="?attr/colorPrimary"
+    android:layout_width="match_parent"
+    android:layout_height="180dp">
+
+    <!-- Logo -->
+    <ImageView
+        android:id="@+id/img_logo"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:src="@drawable/ic_profil"
+        android:layout_gravity="center"
+        android:tint="@color/white"
+        android:layout_marginTop="10dp"
+        android:contentDescription="Logo"
+        tools:ignore="UseAppTint" />
+
+    <TextView
+        android:id="@+id/tvEmail"
+        android:text="email@exemple.com"
+        android:textColor="@android:color/white"
+        android:textAlignment="center"
+        android:textSize="18sp"
+        android:layout_marginTop="1dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+</LinearLayout>

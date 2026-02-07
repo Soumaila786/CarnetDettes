@@ -1,0 +1,110 @@
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    app:cardCornerRadius="10dp"
+    app:cardElevation="6dp"
+    app:cardBackgroundColor="?attr/colorSurface">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="10dp">
+
+        <!-- Client -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_dette"
+                app:tint="?attr/colorPrimary" />
+
+            <TextView
+                android:id="@+id/txtClient"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="Client : Lankoande"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:textColor="?attr/colorOnSurface"/>
+        </LinearLayout>
+
+        <!-- Montant -->
+        <TextView
+            android:id="@+id/txtMontant"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Montant : 25 000 FCFA"
+            android:layout_marginTop="4dp"
+            android:textColor="?attr/colorOnSurface"/>
+
+        <!-- Solde -->
+        <TextView
+            android:id="@+id/txtSolde"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Solde : 15 000 FCFA"
+            android:textColor="?attr/colorError"
+            android:layout_marginTop="2dp"/>
+
+        <!-- Date -->
+        <TextView
+            android:id="@+id/txtDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Date : 30/01/2026"
+            android:textSize="12sp"
+            android:textColor="?attr/colorOnSurfaceVariant"
+            android:layout_marginTop="2dp"/>
+
+        <!-- Actions -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="end"
+            android:layout_marginTop="4dp">
+
+            <ImageButton
+                android:id="@+id/btnView"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Voir détails"
+                android:src="@drawable/ic_eye"
+                app:tint="?attr/colorOnSurface"/>
+
+            <ImageButton
+                android:id="@+id/btnDelete"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginStart="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Supprimer"
+                android:src="@drawable/ic_delete"
+                app:tint="?attr/colorError"/>
+        </LinearLayout>
+
+        <!-- Bouton Payer -->
+        <Button
+            android:id="@+id/btnPayer"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:paddingTop="0dp"
+            android:paddingBottom="2dp"
+            android:text="Effectuer le paiement"
+            android:layout_marginTop="2dp"
+            android:backgroundTint="?attr/colorPrimary"
+            android:textColor="?attr/colorOnPrimary"/>
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

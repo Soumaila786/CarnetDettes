@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Couleurs principales -->
+    <color name="purple_500">#6200EE</color>
+    <color name="purple_700">#3700B3</color>
+
+    <!-- Autres couleurs utiles -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="gray_background">#F5F5F5</color>
+    <color name="yellow">#F5F515</color>
+    <color name="red">#F00000</color>
+    <color name="bleue_ligth">#0ABCEF</color>
+
+
+        <color name="color1">#FF5733</color>   <!-- Rouge orangé -->
+        <color name="color2">#33FF57</color>   <!-- Vert clair -->
+        <color name="color3">#3357FF</color>   <!-- Bleu vif -->
+        <color name="color4">#F1C40F</color>   <!-- Jaune soleil -->
+        <color name="color5">#9B59B6</color>   <!-- Violet -->
+        <color name="color6">#1ABC9C</color>   <!-- Turquoise -->
+        <color name="color7">#E67E22</color>   <!-- Orange -->
+        <color name="color8">#E74C3C</color>   <!-- Rouge vif -->
+        <color name="color9">#2ECC71</color>   <!-- Vert moyen -->
+        <color name="color10">#3498DB</color>  <!-- Bleu clair -->
+        <color name="color11">#F39C12</color>  <!-- Orange clair -->
+        <color name="color12">#8E44AD</color>  <!-- Violet foncé -->
+        <color name="color13">#16A085</color>  <!-- Vert bleuâtre -->
+        <color name="color14">#C0392B</color>  <!-- Rouge foncé -->
+        <color name="color15">#27AE60</color>  <!-- Vert sombre -->
+        <color name="color16">#2980B9</color>  <!-- Bleu sombre -->
+        <color name="orange_sombre">#D35400</color>  <!-- Orange sombre -->
+        <color name="gris_clair">#BDC3C7</color>  <!-- Gris clair -->
+        <color name="gris_moyen">#7F8C8D</color>  <!-- Gris moyen -->
+        <color name="bleu_gris">#34495E</color>  <!-- Bleu gris foncé -->
+
+    <color name="dette_non_payee">#F44336</color> <!-- rouge -->
+    <color name="dette_partielle">#FF9800</color> <!-- orange -->
+    <color name="dette_payee">#4CAF50</color> <!-- vert -->
+
+
+</resources>

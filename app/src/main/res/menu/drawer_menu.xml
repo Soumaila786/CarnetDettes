@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_accueil"
+        android:icon="@drawable/ic_home"
+        android:title="Accueil"/>
+
+    <item
+        android:id="@+id/nav_paiement"
+        android:icon="@drawable/ic_payment"
+        android:title="Paiement"/>
+
+    <item
+        android:id="@+id/nav_parametres"
+        android:title="Paramètres"
+        android:icon="@drawable/ic_settings"/>
+
+    <item
+        android:id="@+id/nav_produits"
+        android:icon="@drawable/ic_produit"
+        android:title="Produits"/>
+
+    <item
+        android:id="@+id/nav_deconnexion"
+        android:title="Déconnexion"
+        android:icon="@drawable/ic_logout"/>
+</menu>

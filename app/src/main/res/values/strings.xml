@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Carnet_Dettes</string>
+    <string name="open">Ouvrir le menu</string>
+    <string name="close">Fermer le menu</string>
+    <string name="prompt_client">Choisir un client</string>
+    <string name="prompt_produit">Choisir un produit</string>
+
+</resources>
