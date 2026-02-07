@@ -5,12 +5,12 @@ import okhttp3.OkHttpClient;
 import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
+import bf.soumlankoande.carn_dett26.BuildConfig;
 
 public class ApiConfig {
 
-    public static final String BASE_URL = "https://edbqbeqnhgimalxlwija.supabase.co/";
-    public static final String API_KEY ="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVkYnFiZXFuaGdpbWFseGx3aWphIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg5NDg1MzUsImV4cCI6MjA4NDUyNDUzNX0.HaMB1pmiy72brBJuA38p8p-1E1mtYJROF2Av1JOPT4o" ;
-
+    public static final String BASE_URL = BuildConfig.BASE_URL;
+    public static final String API_KEY =BuildConfig.API_KEY;
     private static Retrofit retrofit = null;
 
     public static ApiService getApiService() {
