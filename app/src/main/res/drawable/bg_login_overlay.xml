@@ -3,7 +3,7 @@
 
     <!-- Image de fond -->
     <item
-        android:drawable="@drawable/bg_login" />
+        android:drawable="@drawable/bg_fond" />
 
     <!-- Filtre sombre pour lisibilité -->
     <item>

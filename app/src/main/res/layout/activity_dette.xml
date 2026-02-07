@@ -1,156 +1,315 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="16dp">
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:padding="16dp"
+    android:background="@color/background_light">
 
-    <!-- Toolbar professionnelle avec dégradé -->
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
-        android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        app:navigationIcon="@drawable/ic_back"
-        app:title="Nouvelle dette"
-        app:titleTextColor="?attr/colorOnPrimary"
-        android:elevation="8dp"/>
-
-    <!-- Clients + Nouveau client -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:paddingTop="16dp"
-        android:paddingBottom="8dp">
+        android:orientation="vertical">
 
-        <Spinner
-            android:id="@+id/spinnerClients"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="wrap_content"
-            android:background="@drawable/spinner_border"
-            android:padding="12dp"
-            android:spinnerMode="dropdown"/>
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnAddClient"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Nouveau Client"
-            android:layout_marginStart="8dp"
-            app:cornerRadius="16dp"
-            android:backgroundTint="@color/purple_700"
-            android:textColor="@android:color/white"
-            app:iconGravity="textStart"
-            android:icon="@drawable/ic_add"/>
-    </LinearLayout>
-
-    <!-- Produits + Nouveau produit -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:paddingTop="8dp"
-        android:paddingBottom="8dp">
-
-        <Spinner
-            android:id="@+id/spinnerProduits"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="wrap_content"
-            android:background="@drawable/spinner_border"
-            android:padding="12dp"
-            android:spinnerMode="dropdown"/>
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnAddNewPoduit"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Nouveau Produit"
-            android:layout_marginStart="8dp"
-            app:cornerRadius="16dp"
-            android:backgroundTint="@color/purple_700"
-            android:textColor="@android:color/white"
-            app:iconGravity="textStart"
-            android:icon="@drawable/ic_add"/>
-    </LinearLayout>
-
-    <!-- Quantité + Ajouter produit -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center"
-        android:paddingTop="8dp"
-        android:paddingBottom="8dp">
-
-        <EditText
-            android:id="@+id/edtQuantite"
-            android:layout_width="0dp"
-            android:layout_weight="1"
-            android:layout_height="wrap_content"
-            android:hint="Quantité"
-            android:background="@drawable/spinner_border"
-            android:padding="12dp"
-            android:inputType="number"
-            android:textAlignment="center"
-            android:layout_marginEnd="8dp"/>
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnAddProduit"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Ajouter produit"
-            android:padding="12dp"
-            app:cornerRadius="16dp"
-            android:backgroundTint="@color/purple_500"
-            android:textColor="@android:color/white"
-            app:iconGravity="textStart"
-            android:icon="@drawable/ic_add"/>
-    </LinearLayout>
-
-    <!-- RecyclerView stylisée dans CardView -->
-    <androidx.cardview.widget.CardView
-        android:layout_width="match_parent"
-        android:layout_height="300dp"
-        android:layout_marginTop="12dp"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="6dp"
-        app:cardBackgroundColor="?attr/colorSurface">
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvProduitsSelectionnes"
+        <!-- Header avec titre -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:clipToPadding="false"
-            android:padding="8dp"/>
-    </androidx.cardview.widget.CardView>
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingBottom="20dp"
+            android:paddingTop="10dp">
 
-    <!-- Montant total avec style -->
-    <TextView
-        android:id="@+id/txtMontantTotal"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Montant total : 0"
-        android:textStyle="bold"
-        android:textSize="18sp"
-        android:layout_marginTop="12dp"
-        android:textColor="?attr/colorOnSurface"/>
+            <ImageView
+                android:id="@+id/btnBack"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@drawable/ic_back"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="12dp"
+                android:contentDescription="Retour"/>
 
-    <!-- Bouton Enregistrer pro -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnSaveDette"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Enregistrer"
-        android:layout_marginTop="12dp"
-        app:cornerRadius="20dp"
-        android:backgroundTint="@color/purple_700"
-        android:textColor="@android:color/white"
-        app:icon="@drawable/ic_save"
-        app:iconGravity="textStart"
-        app:iconPadding="8dp"/>
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Nouvelle dette"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_primary"
+                android:paddingHorizontal="8dp"/>
 
-</LinearLayout>
+            <Space
+                android:layout_width="48dp"
+                android:layout_height="48dp"/>
+        </LinearLayout>
+
+        <!-- Section Client -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="@android:color/white"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Choisir Client"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_secondary"
+                    android:layout_marginBottom="8dp"
+                    android:textStyle="bold"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <Spinner
+                        android:id="@+id/spinnerClients"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/rounded_spinner"
+                        android:padding="14dp"
+                        android:spinnerMode="dropdown"
+                        android:popupBackground="@android:color/white"
+                        tools:listitem="@android:layout/simple_spinner_dropdown_item"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAddClient"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Nouveau"
+                        android:layout_marginStart="12dp"
+                        app:cornerRadius="12dp"
+                        android:backgroundTint="@color/primary_color"
+                        android:textColor="@android:color/white"
+                        app:icon="@drawable/ic_person"
+                        app:iconGravity="textStart"
+                        app:iconPadding="4dp"
+                        app:iconTint="@android:color/white"
+                        style="@style/Widget.Material3.Button.OutlinedButton"/>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Section Produit -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="@android:color/white"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Choisir Produit"
+                    android:textSize="14sp"
+                    android:textColor="@color/text_secondary"
+                    android:layout_marginBottom="8dp"
+                    android:textStyle="bold"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="12dp">
+
+                    <Spinner
+                        android:id="@+id/spinnerProduits"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/rounded_spinner"
+                        android:padding="14dp"
+                        android:spinnerMode="dropdown"
+                        android:popupBackground="@android:color/white"
+                        tools:listitem="@android:layout/simple_spinner_dropdown_item"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAddNewPoduit"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Nouveau"
+                        android:layout_marginStart="12dp"
+                        app:cornerRadius="12dp"
+                        android:backgroundTint="@color/primary_color"
+                        android:textColor="@android:color/white"
+                        app:iconGravity="textStart"
+                        app:iconPadding="4dp"
+                        app:icon="@drawable/ic_produit"
+                        app:iconTint="@android:color/white"
+                        style="@style/Widget.Material3.Button.OutlinedButton"/>
+                </LinearLayout>
+
+                <!-- Quantité et bouton Ajouter -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        app:boxCornerRadiusTopStart="12dp"
+                        app:boxCornerRadiusTopEnd="12dp"
+                        app:boxCornerRadiusBottomStart="12dp"
+                        app:boxCornerRadiusBottomEnd="12dp"
+                        android:hint="Quantité"
+                        app:startIconTint="@color/primary_color"
+                        app:hintTextColor="@color/text_secondary"
+                        app:boxStrokeColor="@color/primary_light">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/edtQuantite"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="number"
+                            android:text="1"
+                            android:textAlignment="center"
+                            android:textColor="@color/text_primary"
+                            android:textSize="16sp"/>
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAddProduit"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:text="Ajouter"
+                        app:cornerRadius="12dp"
+                        app:iconGravity="textStart"
+                        android:textColor="@color/white"
+                        app:iconPadding="4dp"
+                        app:iconTint="@android:color/white"
+                        android:backgroundTint="@color/primary_color"
+                        style="@style/Widget.Material3.Button.ElevatedButton"/>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Liste des produits sélectionnés -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            app:cardBackgroundColor="@android:color/white"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <!-- En-tête de la liste -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:background="@color/card_header"
+                    android:padding="16dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Produits ajoutés"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/text_primary"/>
+
+                    <TextView
+                        android:id="@+id/txtCountProduits"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0 produit(s)"
+                        android:textSize="14sp"
+                        android:textColor="@color/text_secondary"/>
+                </LinearLayout>
+
+                <!-- RecyclerView -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvProduitsSelectionnes"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:clipToPadding="false"
+                    android:padding="8dp"
+                    android:overScrollMode="never"/>
+
+                <!-- Pied de carte avec montant total -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:background="@color/card_footer"
+                    android:padding="16dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Total :"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/text_primary"/>
+
+                    <TextView
+                        android:id="@+id/txtMontantTotal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0 FCFA"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/accent_color"/>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Bouton d'action principal -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSaveDette"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="20dp"
+            android:text="Enregistrer la dette"
+            app:cornerRadius="28dp"
+            app:icon="@drawable/ic_save"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp"
+            app:iconTint="@android:color/white"
+            android:backgroundTint="@color/primary_color"
+            android:textColor="@android:color/white"
+            android:textSize="16sp"
+            style="@style/Widget.Material3.Button.ElevatedButton"/>
+
+    </LinearLayout>
+</ScrollView>

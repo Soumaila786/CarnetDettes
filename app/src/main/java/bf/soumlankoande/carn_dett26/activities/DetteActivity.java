@@ -42,6 +42,8 @@ public class DetteActivity extends AppCompatActivity {
     private Spinner spinnerClients, spinnerProduits;
     private EditText edtQuantite;
     private TextView txtMontantTotal;
+    private ImageView btnBack;
+
     private Button btnAddProduit, btnSaveDette,btnAddNewProduit, btnAddClient;
     private RecyclerView rvProduits;
     private ProduitApi produitApi;
@@ -70,18 +72,16 @@ public class DetteActivity extends AppCompatActivity {
 
     // -------------------- VIEWS --------------------
     @SuppressLint("MissingInflatedId")
-    @Nullable
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dette);
 
-        MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        setSupportActionBar(toolbar);
-        toolbar.setNavigationOnClickListener(v -> finish());
+        // 🔙 Bouton retour (ImageView)
+        btnBack = findViewById(R.id.btnBack);
+        btnBack.setOnClickListener(v -> finish());
 
         initViews();
-
-
 
         rvProduits.setLayoutManager(new LinearLayoutManager(getApplicationContext()));
 
@@ -96,6 +96,7 @@ public class DetteActivity extends AppCompatActivity {
 
         userId = AuthManager.getUserId(getApplicationContext());
         token = AuthManager.getToken(getApplicationContext());
+
         clientApi = ApiConfig.createService(ClientApi.class);
         detteApi = ApiConfig.createService(DetteApi.class);
         historiqueApi = ApiConfig.createService(HistoriqueApi.class);
@@ -107,10 +108,10 @@ public class DetteActivity extends AppCompatActivity {
 
         btnAddProduit.setOnClickListener(v -> addProduit());
         btnSaveDette.setOnClickListener(v -> saveDette());
-
         btnAddClient.setOnClickListener(v -> showAddClientDialog());
         btnAddNewProduit.setOnClickListener(v -> showAddProduitDialog());
     }
+
 
     private void initViews() {
         spinnerClients = findViewById(R.id.spinnerClients);

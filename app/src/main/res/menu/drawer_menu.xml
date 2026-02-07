@@ -1,27 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <item
-        android:id="@+id/nav_accueil"
-        android:icon="@drawable/ic_home"
-        android:title="Accueil"/>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <item
-        android:id="@+id/nav_paiement"
-        android:icon="@drawable/ic_payment"
-        android:title="Paiement"/>
+    <!-- Section supérieure -->
+    <group
+        android:id="@+id/top_group"
 
-    <item
-        android:id="@+id/nav_parametres"
-        android:title="Paramètres"
-        android:icon="@drawable/ic_settings"/>
+        android:checkableBehavior="single">
 
-    <item
-        android:id="@+id/nav_produits"
-        android:icon="@drawable/ic_produit"
-        android:title="Produits"/>
+        <item
+            android:id="@+id/nav_accueil"
+            android:icon="@drawable/ic_home"
+            android:title="Accueil"
+            app:showAsAction="ifRoom"/>
 
+        <item
+            android:id="@+id/nav_paiement"
+            android:icon="@drawable/ic_payment"
+            android:title="Paiement"
+            app:showAsAction="ifRoom"/>
+
+        <item
+            android:id="@+id/nav_produits"
+            android:icon="@drawable/ic_produit"
+            android:title="Produits"
+            app:showAsAction="ifRoom"/>
+
+        <item
+            android:id="@+id/nav_parametres"
+            android:title="Paramètres"
+            android:icon="@drawable/ic_settings"
+            app:showAsAction="ifRoom"/>
+
+    </group>
+
+    <!-- Espaceur (optionnel) -->
     <item
-        android:id="@+id/nav_deconnexion"
-        android:title="Déconnexion"
-        android:icon="@drawable/ic_logout"/>
+        android:id="@+id/spacer"
+        android:enabled="false"
+        android:visible="false"/>
+
+    <!-- Section inférieure (déconnexion) -->
+    <group
+        android:id="@+id/bottom_group">
+
+        <item
+            android:id="@+id/nav_deconnexion"
+            android:title="Déconnexion"
+            android:icon="@drawable/ic_logout"
+            app:showAsAction="ifRoom"/>
+
+    </group>
+
 </menu>

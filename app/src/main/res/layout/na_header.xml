@@ -6,16 +6,19 @@
     android:layout_width="match_parent"
     android:layout_height="180dp">
 
-    <!-- Logo -->
+    <!-- Logo Carnet de Dettes circulaire -->
     <ImageView
         android:id="@+id/img_logo"
         android:layout_width="100dp"
         android:layout_height="100dp"
-        android:src="@drawable/ic_profil"
+        android:src="@drawable/bg_login"
         android:layout_gravity="center"
-        android:tint="@color/white"
         android:layout_marginTop="10dp"
-        android:contentDescription="Logo"
+        android:contentDescription="Logo Carnet de Dettes"
+        android:scaleType="fitCenter"
+        android:clipToOutline="true"
+        android:outlineProvider="background"
+        android:background="@drawable/circle_background"
         tools:ignore="UseAppTint" />
 
     <TextView

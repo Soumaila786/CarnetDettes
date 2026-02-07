@@ -18,9 +18,6 @@
         <activity android:name=".activities.LoginActivity" />
         <activity android:name=".activities.MainActivity"/>
         <activity
-            android:name=".activities.EditDetteActivity"
-            android:exported="false" />
-        <activity
             android:name=".activities.PaiementActivity"
             android:exported="false" />
         <activity

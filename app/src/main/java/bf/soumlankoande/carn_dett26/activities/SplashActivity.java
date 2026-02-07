@@ -29,10 +29,8 @@ public class SplashActivity extends AppCompatActivity {
                 startActivity(new Intent(SplashActivity.this, MainActivity.class));
             } else {
                 // Pas de token → afficher erreur puis LoginActivity
-                Toast.makeText(this, "Erreur de connexion", Toast.LENGTH_LONG).show();
                 startActivity(new Intent(SplashActivity.this, LoginActivity.class));
             }
-
             finish();
 
         }, SPLASH_DURATION);
