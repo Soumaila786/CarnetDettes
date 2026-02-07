@@ -9,6 +9,7 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
@@ -48,15 +49,29 @@ public class DetteAdapter extends RecyclerView.Adapter<DetteAdapter.ViewHolder> 
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Dette dette = dettes.get(position);
         String clientNom = getClientNameById(dette.getClient_id());
+
         holder.txtClient.setText("Dette : " + clientNom);
         holder.txtMontant.setText("Montant : " + dette.getMontant() + " FCFA");
         holder.txtSolde.setText("Solde : " + dette.getSolde() + " FCFA");
         holder.txtDate.setText("Date : " + dette.getDate_dette());
 
+        //  Couleur du solde
+        if (dette.getSolde() <= 0) {
+            holder.txtSolde.setTextColor(ContextCompat.getColor(context, R.color.colorSoldePaye));
+        } else if(dette.getSolde() == dette.getMontant()){
+            holder.txtSolde.setTextColor(ContextCompat.getColor(context, R.color.colorSoldePartiel));
+        }else {
+            holder.txtSolde.setTextColor(ContextCompat.getColor(context, R.color.colorSoldeRestant));
+        }
+
+        //  Masquer le bouton si la dette est réglée
+        holder.btnPayer.setVisibility(dette.getSolde() <= 0 ? View.GONE : View.VISIBLE);
+
         holder.btnView.setOnClickListener(v -> listener.onViewClick(dette));
         holder.btnDelete.setOnClickListener(v -> listener.onDeleteClick(dette));
         holder.btnPayer.setOnClickListener(v -> listener.onPayClick(dette));
     }
+
 
     @Override
     public int getItemCount() { return dettes.size(); }

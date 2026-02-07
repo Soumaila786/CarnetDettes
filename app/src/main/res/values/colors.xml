@@ -66,4 +66,9 @@
     <color name="background_light">#F5F7FA</color>
     <color name="text_hint">#ADB5BD</color>
 
+    <color name="colorSoldePaye">#4CAF50</color> <!-- vert -->
+    <color name="colorSoldePartiel">#000000</color> <!-- rouge -->
+    <color name="colorSoldeRestant">#F44336</color> <!-- rouge -->
+
+
 </resources>

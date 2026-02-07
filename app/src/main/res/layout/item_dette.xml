@@ -32,7 +32,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
-                android:text="Client : Lankoande"
+                android:text="Client : ---"
                 android:textStyle="bold"
                 android:textSize="15sp"
                 android:textColor="?attr/colorOnSurface"/>
@@ -43,7 +43,7 @@
             android:id="@+id/txtMontant"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Montant : 25 000 FCFA"
+            android:text="---"
             android:layout_marginTop="4dp"
             android:textColor="?attr/colorOnSurface"/>
 
@@ -52,8 +52,7 @@
             android:id="@+id/txtSolde"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Solde : 15 000 FCFA"
-            android:textColor="?attr/colorError"
+            android:text="---"
             android:layout_marginTop="2dp"/>
 
         <!-- Date -->
@@ -61,7 +60,7 @@
             android:id="@+id/txtDate"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Date : 30/01/2026"
+            android:text="Date : ---"
             android:textSize="12sp"
             android:textColor="?attr/colorOnSurfaceVariant"
             android:layout_marginTop="2dp"/>

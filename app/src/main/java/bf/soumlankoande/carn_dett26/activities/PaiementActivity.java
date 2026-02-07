@@ -5,8 +5,10 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Log;
+import android.view.View;
 import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import bf.soumlankoande.carn_dett26.R;
 import bf.soumlankoande.carn_dett26.models.dette.Dette;
@@ -58,7 +60,11 @@ public class PaiementActivity extends AppCompatActivity {
         chargerSpinner();
 
         detteId = getIntent().getStringExtra("DETTE_ID");
-        Log.e("null","id= "+detteId);
+        if (detteId == null) {
+            Toast.makeText(this, "Dette invalide", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
 
         userId = AuthManager.getUserId(this);
         token = AuthManager.getToken(this);
@@ -80,6 +86,7 @@ public class PaiementActivity extends AppCompatActivity {
         txtMontant = findViewById(R.id.txtMontant);
         txtSolde = findViewById(R.id.txtSolde);
         txtDate = findViewById(R.id.txtDate);
+        btnSaveChanges = findViewById(R.id.btnSaveChanges);
 
         spinnerModePaiement = findViewById(R.id.spinnerModePaiement);
         edtMontant = findViewById(R.id.edtMontant);
@@ -134,8 +141,13 @@ public class PaiementActivity extends AppCompatActivity {
                             txtAdresse.setText(c.getAdresse());
                             //Infos sur la dette
                             txtMontant.setText(String.valueOf(mnt));
+                            txtSolde.setTextColor(solde <= 0 ?
+                                    ContextCompat.getColor(PaiementActivity.this, R.color.colorSoldePaye) :
+                                    ContextCompat.getColor(PaiementActivity.this, R.color.colorSoldeRestant));
+
+                            // Masquer bouton si la dette est réglée
+                            btnSaveChanges.setVisibility(solde <= 0 ? View.GONE : View.VISIBLE);
                             txtSolde.setText(String.valueOf(solde));
-                            txtDate.setText(date);
                         }
                     }
 
@@ -213,18 +225,20 @@ public class PaiementActivity extends AppCompatActivity {
     }
 
     private void mettreAJourSolde(double nouveauSolde) {
-
         DetteRequest req = new DetteRequest();
         req.setSolde(nouveauSolde);
-
         detteApi.updateDette("Bearer " + token, ApiConfig.API_KEY, "eq." + detteId, req)
                 .enqueue(new Callback<List<Dette>>() {
                     @Override
                     public void onResponse(Call<List<Dette>> call, Response<List<Dette>> response) {
                         solde = nouveauSolde;
-                        txtSolde.setText(String.valueOf(solde));
+                        // Couleur solde
                         txtSolde.setTextColor(solde <= 0 ?
-                                Color.GREEN : Color.parseColor("#FFA500"));
+                                ContextCompat.getColor(PaiementActivity.this, R.color.colorSoldePaye) :
+                                ContextCompat.getColor(PaiementActivity.this, R.color.colorSoldeRestant));
+                        // Masquer bouton si la dette est réglée
+                        btnSaveChanges.setVisibility(solde <= 0 ? View.GONE : View.VISIBLE);
+                        txtSolde.setText(String.valueOf(solde));
                     }
 
                     @Override
@@ -234,6 +248,7 @@ public class PaiementActivity extends AppCompatActivity {
                     }
                 });
     }
+
 
     private void enregistrerHistorique(double montant) {
         HistoriqueRequest h = new HistoriqueRequest();
@@ -251,4 +266,5 @@ public class PaiementActivity extends AppCompatActivity {
             @Override public void onFailure(Call<List<Historique>> call, Throwable t) {}
         });
     }
+
 }
